@@ -1,0 +1,131 @@
+
+html {
+    scroll-behavior: smooth; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Geneva, Verdana, sans-serif; 
+    background-color: #22252a;      
+    color: #e0e0e0;                 
+    line-height: 1.7;
+}
+
+
+.principal-header {
+    background-color: #181a1f;      
+    color: #f39c12;                
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom: 3px solid #f39c12; 
+}
+
+.principal-header p {
+    color: #a0a6b2;
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+}
+
+.menu-navegacion {
+    background-color: #111215;      
+    text-align: center;
+    position: sticky;              
+    top: 0;
+    z-index: 100;
+}
+
+.menu-navegacion a {
+    display: inline-block;
+    color: #ffffff;
+    padding: 1.2rem 1.8rem;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;     
+    font-size: 0.85rem;
+    letter-spacing: 1px;           
+}
+
+.menu-navegacion a:hover {
+    color: #f39c12;                 
+    background-color: #181a1f;
+    transition: 0.3s;
+}
+
+.contenedor-carta {
+    max-width: 750px;               
+    margin: 3rem auto;
+    background-color: #1a1c20;      
+    border-radius: 12px;
+    padding: 1rem 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+}
+
+.receta {
+    padding: 3rem 0;
+    border-bottom: 1px dashed #3a3f47;
+}
+
+.receta:last-of-type {
+    border-bottom: none;
+}
+
+.receta h2 {
+    color: #f39c12;                 
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+/* Títulos de los platos */
+.receta h3 {
+    font-size: 2rem;
+    color: #ffffff;               
+    margin-bottom: 1rem;
+}
+
+.resumen-plato {
+    font-style: italic;
+    color: #a0a6b2;
+    margin-bottom: 1.5rem;
+}
+
+.receta h4 {
+    color: #f39c12;                 
+    margin: 1.5rem 0 0.8rem 0;
+    font-size: 1.1rem;
+}
+
+ul {
+    padding-left: 1.5rem;
+    list-style-type: square;      
+}
+
+li {
+    margin-bottom: 0.5rem;
+    color: #cccccc;
+}
+
+.receta img {
+    display: block;
+    width: 100%;
+    max-width: 480px;               
+    height: auto;
+    margin: 1.5rem 0;              
+    border-radius: 4px;             
+    border: 1px solid #3a3f47;      
+}
+
+.pie-pagina {
+    text-align: center;
+    padding: 2rem;
+    background-color: #111215;
+    color: #626875;
+    font-size: 0.85rem;
+    margin-top: 5rem;
+}
