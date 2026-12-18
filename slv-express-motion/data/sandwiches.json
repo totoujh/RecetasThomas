@@ -1,0 +1,17 @@
+{
+  "titulo": "SANDWICHES",
+  "columnas": ["PRECIO", "CON COMBO"],
+  "items": [
+    { "nombre": "CHORIPÁN",  "precio": "$5.000",  "combo": "$13.000" },
+    { "nombre": "MORCIPÁN",  "precio": "$5.000",  "combo": "$13.000" },
+    { "nombre": "BONDIOLA",  "precio": "$12.000", "combo": "$20.000" },
+    { "nombre": "CHURRASCO", "precio": "$12.000", "combo": "$20.000" },
+    { "nombre": "POLLO",     "precio": "$12.000", "combo": "$20.000" },
+    { "nombre": "LOMO",      "precio": "$15.000", "combo": "$23.000" }
+  ],
+  "adicionales": [
+    { "nombre": "HUEVO", "precio": "$3.000" },
+    { "nombre": "QUESO", "precio": "$3.000" }
+  ],
+  "combo": { "titulo": "COMBO", "detalle": "PAPAS Y GASEOSA", "precio": "$8.000" }
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SLV Express · Sandwiches</title>
+<style>
+@font-face{font-family:"Poppins";font-weight:700;src:url("assets/poppins-latin-700-normal.woff2") format("woff2");}
+:root{--verde:#a5cb33;--negro:#000;--blanco:#fff;--marron:#7c3d0a;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Poppins",sans-serif;font-weight:700;color:#fff;transform-origin:0 0}
+.layer{position:absolute;inset:0}
+svg.layer{width:1920px;height:1080px}
+#base,#cover{background:#fff}
+#scene{background:radial-gradient(ellipse 120% 90% at 50% 50%,#3b3b3b 0%,#1d1d1d 55%,#0c0c0c 100%)}
+/* logo */
+#logo{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:#fff;transform-origin:0 0;box-shadow:0 0 0 14px var(--verde),0 30px 60px rgba(0,0,0,.35)}
+#logo img{position:absolute;left:13%;top:13%;width:74%;height:74%;clip-path:circle(67.5% at 50% 50%)}
+/* foto */
+#photoWrap{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#photo{position:absolute;left:10px;top:320px;width:640px;height:640px;clip-path:url(#photoClip)}
+#photo img{position:absolute;left:-40px;top:-40px;width:720px;height:720px;transform-origin:50% 55%}
+/* titulo */
+#title{position:absolute;left:646px;top:44px;font-size:150px;line-height:1;letter-spacing:-2px;white-space:nowrap}
+#title .row{display:flex;height:170px;overflow:hidden;align-items:center}
+#title .ch{display:inline-block}
+#titleGreen{position:absolute;left:0;top:0;color:var(--verde)}
+#rule{position:absolute;left:652px;top:214px;height:10px;width:1218px;background:var(--verde);border-radius:5px;transform-origin:0 50%}
+/* tabla */
+.table{position:absolute;left:620px;top:250px;width:840px;height:684px}
+.table .head{position:absolute;right:30px;top:0;height:50px;display:flex;gap:30px;font-size:22px;letter-spacing:3px;color:var(--verde)}
+.table .head div{width:210px;text-align:right;overflow:hidden}
+.table .head span{display:inline-block}
+.r{position:absolute;left:0;width:100%;height:104px;padding:0 30px;display:flex;align-items:center}
+.r .nm{overflow:hidden;font-size:44px;letter-spacing:.5px;height:66px;display:flex;align-items:center;padding-right:18px;flex:none}
+.r .nm span{display:inline-block}
+.r .ld{flex:1;margin:0 14px 0 0;height:6px;align-self:center;position:relative;top:10px;overflow:hidden}
+.r .ld i{display:block;height:6px;width:100%;background:radial-gradient(circle,currentColor 2.6px,transparent 3px) 0 0/16px 6px repeat-x;opacity:.55;transform-origin:0 50%}
+.pr{display:flex;justify-content:flex-end;font-size:50px;width:210px;height:70px;align-items:center}
+.pr + .pr{margin-left:30px}
+.dg{position:relative;display:inline-block;width:.64em;height:1.3em;overflow:hidden}
+.dg b{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sy{display:inline-block}
+#tA .combo{color:var(--verde)}
+#tB{background:var(--verde);color:#000}
+#tB .head{visibility:hidden}
+/* paneles derecha */
+.card{position:absolute;left:1500px;width:370px;border-radius:28px;overflow:hidden}
+#adic{top:262px;height:284px;border:3px solid rgba(255,255,255,.9);padding:26px 28px}
+#adic .tag{display:inline-block;background:var(--verde);color:#000;font-size:26px;letter-spacing:2px;padding:8px 20px;border-radius:40px;margin-bottom:14px}
+#adic .ar{display:flex;align-items:center;font-size:34px;height:76px}
+#adic .ar .ld{flex:1;margin:0 12px;height:6px;position:relative;top:8px}
+#adic .ar .ld i{display:block;height:6px;background:radial-gradient(circle,#fff 2.6px,transparent 3px) 0 0/16px 6px repeat-x;opacity:.55}
+#adic .pr{font-size:38px;width:auto;color:var(--verde)}
+#combo{top:576px;height:358px;background:#fff;color:#000}
+#combo svg{position:absolute;inset:0;width:100%;height:100%}
+#combo .in{position:absolute;inset:0;padding:30px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#combo .t{font-size:74px;line-height:1;letter-spacing:-1px;background:#fff;padding:4px 18px;border-radius:16px}
+#combo .d{font-size:23px;letter-spacing:1.5px;white-space:nowrap;background:#000;color:#fff;padding:8px 18px;border-radius:40px}
+#combo .p{background:var(--verde);border-radius:26px;padding:0 26px;height:116px;display:flex;align-items:center;box-shadow:0 0 0 6px #000}
+#combo .p .pr{font-size:70px;width:auto;height:110px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- base: patron positivo (blanco con manchas negras) -->
+  <svg id="base" class="layer" viewBox="0 0 1920 1080"><g class="spots"></g></svg>
+
+  <!-- escena oscura (patron negativo) -->
+  <div id="scene" class="layer">
+    <svg class="layer" viewBox="0 0 1920 1080"><g id="darkSpots"></g></svg>
+    <div id="photoWrap">
+      <svg class="layer" viewBox="0 0 1920 1080"><path id="greenBlob" fill="#a5cb33"/><path id="whiteBlob" fill="#fff"/></svg>
+      <div id="photo"><img src="assets/sandwich.jpg" alt=""></div>
+    </div>
+    <div id="title"><div class="row" id="titleRow"></div><div class="row" id="titleGreen"></div></div>
+    <div id="rule"></div>
+    <div class="table" id="tA"></div>
+    <div class="table" id="tB"></div>
+    <div class="card" id="adic"></div>
+    <div class="card" id="combo"><svg viewBox="0 0 370 358"><g id="comboSpots"></g></svg><div class="in"></div></div>
+  </div>
+
+  <!-- cierre: vuelve el patron positivo -->
+  <svg id="cover" class="layer" viewBox="0 0 1920 1080"><g class="spots"></g></svg>
+
+  <div id="logo"><img src="assets/logo-positivo.png" alt="Siga la Vaca Express"></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="wipeIn" clipPathUnits="userSpaceOnUse"></clipPath>
+      <clipPath id="wipeOut" clipPathUnits="userSpaceOnUse"></clipPath>
+      <clipPath id="photoClip" clipPathUnits="userSpaceOnUse"><path id="photoClipPath"/></clipPath>
+    </defs>
+  </svg>
+</div>
+
+<script>
+const DUR = 20;             // segundos, loop perfecto
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- utilidades ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const eOut=p=>1-Math.pow(1-p,3);
+const eOut5=p=>1-Math.pow(1-p,5);
+const eInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eBack=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const TAU=Math.PI*2;
+
+/* mancha de vaca: curva cerrada suave e irregular (radio base 100) */
+function blob(seed,n=8,irr=.42){
+  // contorno suave: radio = suma de ondas de baja frecuencia (lobulos redondos, sin puntas)
+  const r=rng(seed), k=irr/.42;
+  const h=[[2,.20+r()*.10],[3,.10+r()*.09],[4,.03+r()*.05]].map(([f,amp])=>[f,amp*k,r()*TAU]);
+  const sx=1+(r()-.5)*.35, N=40, pts=[];
+  for(let i=0;i<N;i++){
+    const a=i/N*TAU; let rad=1; for(const [f,amp,ph] of h)rad+=amp*Math.cos(f*a+ph);
+    pts.push([Math.cos(a)*rad*100*sx,Math.sin(a)*rad*100/sx]);
+  }
+  let d='';
+  for(let i=0;i<N;i++){
+    const p0=pts[(i-1+N)%N],p1=pts[i],p2=pts[(i+1)%N],p3=pts[(i+2)%N];
+    if(i===0)d+=`M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=`C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d+'Z';
+}
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+/* ---------- campos de manchas ---------- */
+function spotField(seed,sizes,W,H,gap){
+  // empaquetado organico: primero las grandes, despues medianas y chicas rellenando huecos,
+  // siempre con un margen parejo entre manchas (como el cuero de vaca del manual)
+  const r=rng(seed),out=[],radii=[];
+  for(const [n,a,b] of sizes)for(let i=0;i<n;i++)radii.push(lerp(a,b,r()));
+  radii.sort((x,y)=>y-x);
+  for(const R of radii){
+    for(let tries=0;tries<600;tries++){
+      const x=-R*.4+r()*(W+R*.8), y=-R*.4+r()*(H+R*.8);
+      if(out.every(o=>Math.hypot(o.x-x,o.y-y)>o.R+R+gap)){
+        out.push({x,y,R,s:R/128,rot:r()*360,seed:Math.floor(r()*1e6),ph:r()*TAU,ax:4+r()*8,ay:4+r()*6,k:1+Math.floor(r()*2),depth:.6+r()*.6});
+        break;
+      }
+    }
+  }
+  return out;
+}
+function mountSpots(g,field,fill){field.forEach(s=>{s.nodes=s.nodes||[];s.nodes.push(el('path',{d:blob(s.seed,7+s.seed%3),fill},g))})}
+function drawSpots(field,t,par=1){
+  for(const s of field){
+    const a=t/DUR*TAU;
+    const x=s.x+Math.sin(a*s.k+s.ph)*s.ax*s.depth*par, y=s.y+Math.cos(a+s.ph*1.7)*s.ay*s.depth*par;
+    const rot=s.rot+Math.sin(a+s.ph)*5, sc=s.s*(1+Math.sin(a*2+s.ph)*.04);
+    const tr=`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)})`;
+    for(const n of s.nodes)n.setAttribute('transform',tr);
+  }
+}
+const whiteField=spotField(11,[[5,185,240],[9,115,165],[22,48,95]],1920,1080,26);
+document.querySelectorAll('.spots').forEach(g=>mountSpots(g,whiteField,'#0a0a0a'));
+const darkField=spotField(29,[[5,185,240],[9,115,165],[22,48,95]],1920,1080,26);
+mountSpots($('#darkSpots'),darkField,'#050505');
+const comboField=spotField(5,[[2,62,80],[3,36,50],[5,16,28]],370,358,12);
+mountSpots($('#comboSpots'),comboField,'#0a0a0a');
+
+/* ---------- barridos con manchas que crecen ---------- */
+function mountWipe(id,seed){
+  const r=rng(seed),list=[];
+  const centers=[[960,540],[330,250],[1560,270],[380,840],[1540,820],[960,150],[960,930],[90,540],[1830,540]];
+  centers.forEach((c,i)=>{list.push({x:c[0],y:c[1],delay:i===0?0:.08+r()*.22,max:i===0?22:9+r()*4,rot:r()*360,
+    node:el('path',{d:blob(100+seed*7+i,8,.35)},$(id))})});
+  return list;
+}
+function drawWipe(list,p){
+  for(const b of list){
+    const q=eInOut(clamp((p-b.delay)/(1-b.delay)));
+    b.node.setAttribute('transform',`translate(${b.x} ${b.y}) rotate(${b.rot+q*40}) scale(${(q*b.max).toFixed(4)})`);
+  }
+}
+const wipeIn=mountWipe('#wipeIn',3), wipeOut=mountWipe('#wipeOut',8);
+
+/* ---------- foto en mancha ---------- */
+const PHOTO_D=blob(4242,9,.17), PC={x:322,y:650};
+$('#photoClipPath').setAttribute('d',PHOTO_D);
+$('#greenBlob').setAttribute('d',blob(777,8,.3));
+$('#whiteBlob').setAttribute('d',PHOTO_D);
+
+/* ---------- construccion del menu ---------- */
+let DATA, rows=[], titleCh=[], titleChG=[], extraPrices=[];
+function priceEl(str,cls=''){
+  const w=document.createElement('div');w.className='pr '+cls;const digs=[];
+  [...str].forEach(ch=>{
+    if(/\d/.test(ch)){const c=document.createElement('span');c.className='dg';const a=document.createElement('b'),b=document.createElement('b');c.append(a,b);w.append(c);digs.push({a,b,v:+ch})}
+    else{const s=document.createElement('span');s.className='sy';s.textContent=ch;w.append(s)}
+  });
+  return {w,digs};
+}
+function drawPrice(p,off){ // off = cuantos pasos falta para llegar al valor final
+  p.digs.forEach((d,i)=>{
+    const o=off*(1+i*.35), pos=d.v-o, f=Math.floor(pos), fr=pos-f;
+    d.a.textContent=((f%10)+10)%10; d.b.textContent=(((f+1)%10)+10)%10;
+    d.a.style.transform=`translateY(${(-fr*100).toFixed(2)}%)`; d.b.style.transform=`translateY(${((1-fr)*100).toFixed(2)}%)`;
+  });
+}
+function build(data){
+  DATA=data;
+  // titulo
+  for(const [row,store] of [[$('#titleRow'),titleCh],[$('#titleGreen'),titleChG]])
+    [...data.titulo].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;row.append(s);store.push(s)});
+  // tabla (dos copias: A normal, B invertida sobre verde para la mascara del selector)
+  for(const id of ['#tA','#tB']){
+    const T=$(id);
+    const h=document.createElement('div');h.className='head';
+    h.innerHTML=data.columnas.map(c=>`<div><span>${c}</span></div>`).join('');T.append(h);
+    data.items.forEach((it,i)=>{
+      const r=document.createElement('div');r.className='r';r.style.top=(60+i*104)+'px';
+      const nm=document.createElement('div');nm.className='nm';nm.innerHTML=`<span>${it.nombre}</span>`;
+      const ld=document.createElement('div');ld.className='ld';ld.innerHTML='<i></i>';
+      const p1=priceEl(it.precio),p2=priceEl(it.combo,'combo');
+      r.append(nm,ld,p1.w,p2.w);T.append(r);
+      rows[i]=rows[i]||[];rows[i].push({r,nm:nm.firstChild,ld:ld.firstChild,p1,p2});
+    });
+  }
+  // adicionales
+  const A=$('#adic');A.innerHTML='<div class="tag">ADICIONALES</div>';
+  data.adicionales.forEach(a=>{const r=document.createElement('div');r.className='ar';r.innerHTML=`<span>${a.nombre}</span><div class="ld"><i></i></div>`;const p=priceEl(a.precio);r.append(p.w);A.append(r);extraPrices.push({p,at:3.9})});
+  // combo
+  const C=$('#combo .in');C.innerHTML=`<div class="t">${data.combo.titulo}</div><div class="d">${data.combo.detalle}</div><div class="p"></div>`;
+  const cp=priceEl(data.combo.precio);C.querySelector('.p').append(cp.w);extraPrices.push({p:cp,at:4.2});
+}
+
+/* ---------- linea de tiempo ---------- */
+const HL0=5, SLOT=2;          // selector verde: arranca a los 5s, 2s por producto
+const OUT0=18.4;              // cierre
+
+function render(t){
+  t=((t%DUR)+DUR)%DUR;
+  const N=DATA.items.length, HL1=HL0+N*SLOT;
+
+  // fondos
+  drawSpots(whiteField,t); drawSpots(darkField,t,1.3); drawSpots(comboField,t,.25);
+
+  // barrido de entrada / salida
+  const pin=prog(t,.55,1.25), pout=prog(t,OUT0,1.2);
+  drawWipe(wipeIn,pin); $('#scene').style.clipPath=pin>=1?'none':'url(#wipeIn)';
+  $('#scene').style.visibility=pin<=0?'hidden':'visible';
+  drawWipe(wipeOut,pout); $('#cover').style.display=pout<=0?'none':'block'; $('#cover').style.clipPath='url(#wipeOut)';
+
+  // logo: centro grande <-> esquina
+  const lp=eInOut(prog(t,.65,1.1))*(1-eInOut(prog(t,OUT0+.1,1.1)));
+  const size=lerp(560,205,lp), cx=lerp(960,150,lp), cy=lerp(540,140,lp);
+  const beat=1+Math.sin(prog(t,0,.6)*Math.PI)*.04*(t<.6?1:0);
+  const bob=Math.sin(t/DUR*TAU*4)*4*lp;
+  $('#logo').style.transform=`translate(${cx-size*beat/2}px,${cy-size*beat/2+bob}px) scale(${size*beat/560})`;
+
+  // foto en mancha (2.5D: tres capas con distinta profundidad)
+  const pp=eBack(prog(t,1.5,.9)), a=t/DUR*TAU;
+  const px=Math.sin(a)*10, py=Math.cos(a*2)*7, rot=Math.sin(a)*4;
+  const mk=(dx,dy,s,r)=>`translate(${PC.x+dx} ${PC.y+dy}) rotate(${r}) scale(${Math.max(0,s)})`;
+  $('#photoClipPath').setAttribute('transform',`translate(${312+px*.6} ${330+py*.6}) rotate(${rot}) scale(${Math.max(0,pp*2.6)})`);
+  $('#whiteBlob').setAttribute('transform',mk(px*.6,py*.6,pp*2.74,rot));
+  $('#greenBlob').setAttribute('transform',mk(34-px*1.6,30-py*1.6,eBack(prog(t,1.4,.9))*2.9,-rot*2+20));
+  $('#photo img').style.transform=`translate(${-px*1.4}px,${-py*1.4}px) scale(${1.08+Math.sin(a)*.05})`;
+
+  // titulo: letras que suben por mascara + barrido verde
+  titleCh.forEach((c,i)=>{c.style.transform=`translateY(${(1-eOut5(prog(t,1.6+i*.05,.75)))*115}%)`});
+  let sh=-1; for(const s of [8.2,13.6]){const q=prog(t,s,1.3); if(q>0&&q<1)sh=q}
+  const TG=$('#titleGreen');
+  if(sh<0)TG.style.clipPath='inset(0 100% 0 0)';
+  else{const c=lerp(-20,120,eInOut(sh));TG.style.clipPath=`polygon(${c-14}% 0,${c+6}% 0,${c-2}% 100%,${c-22}% 100%)`}
+  $('#rule').style.transform=`scaleX(${eInOut(prog(t,2.1,.9))})`;
+
+  // encabezados
+  document.querySelectorAll('.table .head span').forEach((s,i)=>{s.style.transform=`translateY(${(1-eOut(prog(t,2.6+i*.12,.5)))*120}%)`});
+
+  // filas
+  rows.forEach((copies,i)=>{
+    const t0=2.75+i*.14, hs=HL0+i*SLOT;
+    const act=eOut(prog(t,hs,.4))*(1-eOut(prog(t,hs+SLOT-.1,.4)));
+    const intro=1-eOut5(prog(t,t0+.2,1.2)), re=(t>hs&&t<hs+1)?1-eOut5(prog(t,hs+.1,.75)):0;
+    for(const c of copies){
+      c.nm.style.transform=`translateX(${(-(1-eOut5(prog(t,t0,.7)))*105).toFixed(2)}%) translateX(${act*14}px)`;
+      c.ld.style.transform=`scaleX(${eOut(prog(t,t0+.25,.7))})`;
+      const vis=prog(t,t0+.2,.01)>0?'visible':'hidden';
+      c.p1.w.style.visibility=vis;c.p2.w.style.visibility=vis;
+      drawPrice(c.p1,intro*14+re*10); drawPrice(c.p2,intro*17+re*10);
+      c.p2.w.style.transform=`scale(${1+act*.08})`;c.p2.w.style.transformOrigin='100% 50%';
+    }
+  });
+
+  // selector verde: mascara que recorre las filas e invierte colores
+  const B=$('#tB');
+  if(t<HL0||t>HL1+.5)B.style.clipPath='inset(0 100% 0 0)';
+  else{
+    const k=Math.min(N-1,Math.floor((t-HL0)/SLOT)), q=prog(t,HL0+k*SLOT,.5);
+    const from=Math.max(0,k-1), lead=eOut5(q), lag=eInOut(q);
+    const top=60+lerp(from,k,lag)*104+9, bot=60+lerp(from,k,lead)*104+95;
+    const R=(1-eOut5(prog(t,HL0,.5)))*840, L=eInOut(prog(t,HL1,.45))*840;
+    B.style.clipPath=`inset(${top}px ${R}px ${684-bot}px ${L}px round 22px)`;
+  }
+
+  // paneles
+  const pa=eOut5(prog(t,3.3,.8)); $('#adic').style.clipPath=`inset(0 0 ${(1-pa)*100}% 0 round 28px)`;
+  $('#adic').style.transform=`translateY(${(1-pa)*40}px)`;
+  const pc=eOut5(prog(t,3.6,.8)); let pulse=0; for(const s of [6.5,10.5,14.5]){const q=prog(t,s,.7); if(q>0&&q<1)pulse=Math.sin(q*Math.PI)}
+  $('#combo').style.clipPath=`inset(${(1-pc)*100}% 0 0 0 round 28px)`;
+  $('#combo').style.transform=`translateY(${-(1-pc)*40}px) scale(${1+pulse*.035})`;
+  $('#combo .p').style.transform=`scale(${1+pulse*.07}) rotate(${-pulse*2}deg)`;
+  extraPrices.forEach((e,i)=>{
+    let off=(1-eOut5(prog(t,e.at,1.1)))*14;
+    if(i===extraPrices.length-1)for(const s of [6.5,10.5,14.5]){if(t>s&&t<s+.8)off+=(1-eOut5(prog(t,s,.7)))*10}
+    drawPrice(e.p,off);
+  });
+}
+
+/* ---------- arranque ---------- */
+window.ready=(async()=>{
+  const data=await (await fetch('data/sandwiches.json')).json();
+  build(data);
+  await document.fonts.load('700 50px Poppins'); await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+  render(0);
+})();
+window.renderAt=render;
+
+// vista previa en navegador (el render a video usa renderAt cuadro por cuadro)
+if(!new URLSearchParams(location.search).has('render')){
+  const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${s})`};
+  addEventListener('resize',fit);fit();
+  window.ready.then(()=>{const t0=performance.now();(function loop(){render((performance.now()-t0)/1000);requestAnimationFrame(loop)})()});
+}
+</script>
+</body>
+</html>
