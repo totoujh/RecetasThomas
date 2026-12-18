@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siga la Vaca Express - Videos finales</title>
+<meta name="claude:search" content="Página de entrega con los cuatro videos finales de menú para pantallas de Siga la Vaca Express: Sándwiches, Menú para Dos, Menú Ejecutivo y Vinos. Cada video se reproduce en loop en 1920x1080 y tiene un botón para descargarlo como MP4. Galería de videos, entrega de motion graphics.">
+<style>
+  :root{--verde:#a5cb33;--negro:#111;--gris:#666}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,Segoe UI,Arial,sans-serif;background:#fff;color:var(--negro)}
+  header{padding:32px 24px 8px;max-width:1200px;margin:0 auto}
+  h1{margin:0;font-size:34px;line-height:1.1}
+  h1 span{background:var(--verde);padding:0 10px;border-radius:8px}
+  p.sub{color:var(--gris);margin:10px 0 0;font-size:16px}
+  main{max-width:1200px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+  article{border:2px solid var(--negro);border-radius:18px;overflow:hidden;background:#fff;min-width:0}
+  video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .pie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+  h2{margin:0;font-size:20px}
+  .arch{color:var(--gris);font-size:13px}
+  button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 20px;background:var(--negro);color:#fff;cursor:pointer}
+  button:hover{background:var(--verde);color:var(--negro)}
+  button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+  button[disabled]{opacity:.5;cursor:default}
+  .msg{flex-basis:100%;font-size:13px;color:var(--gris);min-height:1em}
+  #aviso{max-width:1200px;margin:0 auto;padding:0 24px;color:var(--gris);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Siga la Vaca <span>Express</span></h1>
+  <p class="sub">Videos finales para pantallas · 1920×1080 · 20 s en loop · precios diciembre 2026</p>
+</header>
+<p id="aviso" hidden>En esta vista no se puede descargar. Abrí la página en claude.ai desde la computadora para guardar los videos.</p>
+<main id="lista"></main>
+<script>
+const VIDEOS=[
+  {t:'Sándwiches',f:'sandwiches.mp4'},
+  {t:'Menú para Dos',f:'menu-para-dos.mp4'},
+  {t:'Menú Ejecutivo',f:'menu-ejecutivo.mp4'},
+  {t:'Vinos y Cervezas',f:'vinos.mp4'}
+];
+const lista=document.getElementById('lista'),botones=[];
+for(const v of VIDEOS){
+  const a=document.createElement('article');
+  const vid=document.createElement('video');
+  vid.src=v.f;vid.controls=true;vid.loop=true;vid.muted=true;vid.playsInline=true;vid.preload='metadata';
+  const pie=document.createElement('div');pie.className='pie';
+  const izq=document.createElement('div');
+  const h=document.createElement('h2');h.textContent=v.t;
+  const s=document.createElement('div');s.className='arch';s.textContent=v.f;
+  izq.append(h,s);
+  const b=document.createElement('button');b.type='button';b.textContent='Descargar MP4';b.hidden=true;
+  const m=document.createElement('div');m.className='msg';m.setAttribute('aria-live','polite');
+  b.addEventListener('click',()=>bajar(v,b,m));
+  pie.append(izq,b,m);a.append(vid,pie);lista.append(a);botones.push(b);
+}
+let dl=null;
+(async()=>{
+  try{dl=await window.claude?.use?.('downloads')}catch(e){}
+  if(dl)botones.forEach(b=>b.hidden=false);
+  else document.getElementById('aviso').hidden=false;
+})();
+async function bajar(v,b,m){
+  b.disabled=true;m.textContent='Preparando…';
+  try{
+    const blob=await (await fetch(v.f)).blob();
+    await dl.save({filename:'SLV Express - '+v.f,data:blob});
+    m.textContent='Guardado. Buscalo en tu carpeta Descargas.';
+  }catch(e){
+    m.textContent=e&&e.code==='declined'?'Descarga cancelada.':'No se pudo descargar. Probá de nuevo.';
+  }
+  b.disabled=false;
+}
+</script>
+</body>
+</html>
