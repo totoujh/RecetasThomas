@@ -17,10 +17,10 @@ function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=
 let uid=0;
 
 /* mancha de vaca: contorno suave con lobulos redondos (radio base 100) */
-function blob(seed,irr=.42){
+function blob(seed,irr=.42,stretch=.35){
   const r=rng(seed), k=irr/.42;
   const hs=[[2,.20+r()*.10],[3,.10+r()*.09],[4,.03+r()*.05]].map(([f,amp])=>[f,amp*k,r()*TAU]);
-  const sx=1+(r()-.5)*.35, N=40, pts=[];
+  const sx=1+(r()-.5)*stretch, N=40, pts=[];
   for(let i=0;i<N;i++){
     const a=i/N*TAU; let rad=1; for(const [f,amp,ph] of hs)rad+=amp*Math.cos(f*a+ph);
     pts.push([Math.cos(a)*rad*100*sx,Math.sin(a)*rad*100/sx]);
@@ -97,8 +97,8 @@ function drawPrice(p,off){ // off = pasos que faltan para llegar al valor final
 
 /* ---------- foto dentro de mancha, con capas 2.5D ---------- */
 function photoBlob(parent,o){
-  const {x,y,r,seed=4242,irr=.17,src,fit='cover',green=true,box=.8}=o;
-  const id='pb'+(uid++), R=r*1.5, d=blob(seed,irr);
+  const {x,y,r,seed=4242,irr=.17,src,fit='cover',green=true,box=.8,stretch=.35}=o;
+  const id='pb'+(uid++), R=r*1.5, d=blob(seed,irr,stretch);
   const svg=svgEl('svg',{class:'layer',viewBox:'0 0 1920 1080'},parent);
   const g=green?svgEl('path',{d:blob(seed+777,.3),fill:'#a5cb33'},svg):null;
   const w=svgEl('path',{d,fill:'#fff'},svg);

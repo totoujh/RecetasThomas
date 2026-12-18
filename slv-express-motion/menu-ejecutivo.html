@@ -5,12 +5,18 @@
 <title>SLV Express · Menú Ejecutivo</title>
 <link rel="stylesheet" href="core.css">
 <style>
-.paso{position:absolute;width:300px;text-align:center;top:716px}
+.paso{position:absolute;width:300px;text-align:center;top:740px}
 .paso .m{overflow:hidden}
 .paso .m span{display:inline-block}
 .paso .t{font-size:31px;height:46px;white-space:nowrap}
 .paso .s{font-size:18px;letter-spacing:2px;color:var(--verde);line-height:1.35}
-.mas{position:absolute;top:510px;width:60px;margin-left:-30px;text-align:center;font-size:84px;line-height:1;color:var(--verde)}
+.mas{position:absolute;top:519px;width:58px;height:58px;margin-left:-29px}
+.mas:before,.mas:after{content:'';position:absolute;background:var(--verde);border-radius:9px}
+.mas:before{left:0;top:20px;width:58px;height:18px}
+.mas:after{left:20px;top:0;width:18px;height:58px}
+.list .ar .n{font-size:24px}
+.list .pr{font-size:33px}
+.list .ar .pill{padding:0 12px}
 </style>
 </head>
 <body>
@@ -18,22 +24,22 @@
 <script src="core.js"></script>
 <script>
 const {prog,eOut5,eBack,h}=SLV;
-const XS=[190,490,790,1090];
+const XS=[180,550,920,1290];
 let fotos=[],pasos=[],mases=[],tag,precio,cab,fotoProv,lista;
 window.ready=SLV.start({
   data:'data/menu-ejecutivo.json', titleSize:138,
   build(c,d){
     tag=h('div','tag',d.bajada);tag.style.cssText='left:652px;top:246px';c.append(tag);
     d.pasos.forEach((p,i)=>{
-      fotos.push(SLV.photoBlob(c,{x:XS[i],y:560,r:128,seed:60+i*13,irr:.15,src:p.foto,fit:'contain',box:.9,green:i%2===0}));
+      fotos.push(SLV.photoBlob(c,{x:XS[i],y:548,r:137,seed:60+i*13,irr:.1,stretch:.08,src:p.foto,fit:'contain',box:1.06,green:i%2===0}));
       const e=h('div','paso',`<div class="m t"><span>${p.titulo}</span></div><div class="m s"><span>${p.detalle}</span></div>`);
       e.style.left=(XS[i]-150)+'px';c.append(e);pasos.push([...e.querySelectorAll('span')]);
-      if(i<3){const m=h('div','mas','+');m.style.left=(XS[i]+150)+'px';c.append(m);mases.push(m)}
+      if(i<3){const m=h('div','mas','<i></i>');m.style.left=(XS[i]+185)+'px';c.append(m);mases.push(m)}
     });
-    precio=SLV.spotCard(c,{left:230,top:856,width:820,height:160,seed:14,title:d.precioTitulo,titleSize:50,precio:d.precio,priceSize:78,row:true});
-    cab=SLV.spotCard(c,{left:1420,top:262,width:450,height:118,seed:9,title:d.provoletasTitulo,titleSize:56});
-    fotoProv=SLV.photoBlob(c,{x:1645,y:520,r:120,seed:31,irr:.14,src:'assets/p3-provoleta.jpg',fit:'contain',box:.95,green:true});
-    lista=SLV.listCard(c,{left:1420,top:668,width:450,rowH:92,items:d.provoletas});
+    precio=SLV.spotCard(c,{left:300,top:884,width:870,height:160,seed:14,title:d.precioTitulo,titleSize:50,precio:d.precio,priceSize:78,row:true});
+    cab=SLV.spotCard(c,{left:1480,top:262,width:390,height:118,seed:9,title:d.provoletasTitulo,titleSize:47});
+    fotoProv=SLV.photoBlob(c,{x:1675,y:520,r:120,seed:31,irr:.14,src:'assets/p3-provoleta.jpg',fit:'contain',box:.95,green:true});
+    lista=SLV.listCard(c,{left:1480,top:668,width:390,rowH:92,items:d.provoletas});
   },
   render(t){
     tag.style.clipPath=`inset(0 ${(1-eOut5(prog(t,2.5,.7)))*100}% 0 0 round 40px)`;
