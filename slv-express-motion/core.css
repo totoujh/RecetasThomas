@@ -1,0 +1,60 @@
+/* Estilos compartidos por las pantallas de Siga la Vaca Express */
+@font-face{font-family:"Poppins";font-weight:700;src:url("assets/poppins-latin-700-normal.woff2") format("woff2");}
+:root{--verde:#a5cb33;--negro:#000;--blanco:#fff;--marron:#7c3d0a;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Poppins",sans-serif;font-weight:700;color:#fff;transform-origin:0 0}
+.layer{position:absolute;inset:0}
+svg.layer{width:1920px;height:1080px;pointer-events:none}
+#base,#cover{background:#fff}
+#scene{background:radial-gradient(ellipse 120% 90% at 50% 50%,#3b3b3b 0%,#1d1d1d 55%,#0c0c0c 100%)}
+
+#logo{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:#fff;transform-origin:0 0;box-shadow:0 0 0 14px var(--verde),0 30px 60px rgba(0,0,0,.35)}
+#logo img{position:absolute;left:13%;top:13%;width:74%;height:74%;clip-path:circle(67.5% at 50% 50%)}
+
+#title{position:absolute;left:646px;top:44px;font-size:150px;line-height:1;letter-spacing:-2px;white-space:nowrap}
+#title .row{display:flex;height:170px;overflow:hidden;align-items:center}
+#title .ch{display:inline-block;white-space:pre}
+#titleGreen{position:absolute;left:0;top:0;color:var(--verde)}
+#rule{position:absolute;left:652px;top:214px;height:10px;width:1218px;background:var(--verde);border-radius:5px;transform-origin:0 50%}
+
+/* foto dentro de mancha */
+.pb{position:absolute;background:#000;overflow:hidden}
+.pb img{position:absolute;transform-origin:50% 55%}
+
+/* precios con digitos que giran */
+.pr{display:flex;justify-content:flex-end;align-items:center}
+.dg{position:relative;display:inline-block;width:.64em;height:1.3em;overflow:hidden}
+.dg b{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sy{display:inline-block}
+
+/* tabla con selector */
+.table{position:absolute}
+.table.inv{background:var(--verde);color:#000}
+.table .head{position:absolute;right:30px;top:0;height:50px;font-size:22px;letter-spacing:3px;color:var(--verde);overflow:hidden}
+.table .head span{display:inline-block}
+.table.inv .head{visibility:hidden}
+.r{position:absolute;left:0;width:100%;padding:0 30px;display:flex;align-items:center}
+.r .nm{overflow:hidden;display:flex;align-items:center;padding-right:18px;flex:none;height:1.6em}
+.r .nm span{display:inline-block;white-space:nowrap}
+.r .ld{flex:1;margin:0 14px 0 0;height:6px;align-self:center;position:relative;top:.25em;overflow:hidden}
+.r .ld i{display:block;height:6px;width:100%;background:radial-gradient(circle,currentColor 2.6px,transparent 3px) 0 0/16px 6px repeat-x;opacity:.55;transform-origin:0 50%}
+.r .pr{height:1.4em}
+
+/* tarjetas */
+.card{position:absolute;border-radius:28px;overflow:hidden}
+.spot{background:#fff;color:#000}
+.spot svg{position:absolute;inset:0;width:100%;height:100%}
+.spot .in{position:absolute;inset:0;padding:18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.spot.row .in{flex-direction:row;gap:34px}
+.spot .t{line-height:1;letter-spacing:-1px;background:#fff;padding:4px 18px;border-radius:16px;white-space:nowrap}
+.spot .d{font-size:23px;letter-spacing:1.5px;white-space:nowrap;background:#000;color:#fff;padding:8px 18px;border-radius:40px}
+.spot .p{background:var(--verde);border-radius:26px;padding:0 26px;display:flex;align-items:center;box-shadow:0 0 0 6px #000}
+.list{border:3px solid rgba(255,255,255,.9);padding:10px 26px}
+.list .ar{display:flex;align-items:center;justify-content:space-between}
+.list .ar + .ar{border-top:2px dashed rgba(255,255,255,.22)}
+.list .ar .n{font-size:29px;line-height:1.1}
+.list .ar .n small{display:block;font-size:18px;letter-spacing:2px;color:var(--verde);margin-top:6px}
+.list .ar .pill{background:var(--verde);color:#000;border-radius:18px;padding:0 16px;height:62px;display:flex;align-items:center}
+.list .pr{font-size:38px;height:60px}
+.tag{position:absolute;background:var(--verde);color:#000;font-size:26px;letter-spacing:2px;padding:8px 22px;border-radius:40px;white-space:nowrap}

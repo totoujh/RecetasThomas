@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SLV Express · Nuestros Vinos</title>
+<link rel="stylesheet" href="core.css">
+</head>
+<body>
+<div id="stage"></div>
+<script src="core.js"></script>
+<script>
+const {prog,eOut5}=SLV;
+let foto,tabla,cabecera,latas,lista;
+window.ready=SLV.start({
+  data:'data/vinos.json', titleSize:138,
+  build(c,d){
+    foto=SLV.photoBlob(c,{x:322,y:650,r:262,seed:4242,src:'assets/p4-vinos.jpg'});
+    tabla=SLV.table(c,{left:620,top:250,width:770,items:d.items,rowH:69,nameSize:33,priceSize:44,head:d.columnas[0]});
+    cabecera=SLV.spotCard(c,{left:1420,top:262,width:450,height:150,seed:9,title:d.cervezasTitulo,titleSize:60,detail:d.cervezasDetalle});
+    latas=SLV.photoBlob(c,{x:1645,y:560,r:128,seed:31,irr:.14,src:'assets/p4-latas.jpg',fit:'contain',box:.92,green:false});
+    lista=SLV.listCard(c,{left:1420,top:706,width:450,rowH:84,items:d.cervezas});
+  },
+  render(t){
+    foto.draw(t,prog(t,1.5,.9));
+    tabla.draw(t,{t0:2.75,hl0:5,hl1:17.6,stagger:.11});
+    cabecera.draw(t,{t0:3.4});
+    latas.draw(t,prog(t,3.7,.9));
+    lista.draw(t,{t0:3.9,pulses:[6.5,10.5,14.5]});
+  }
+});
+</script>
+</body>
+</html>

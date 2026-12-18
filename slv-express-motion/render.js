@@ -10,7 +10,7 @@ const path = require('path');
 const name = process.argv[2] || 'sandwiches';
 const stillsArg = process.argv.indexOf('--stills');
 const FPS = 30, DUR = 20;
-const MIME = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 (async () => {
   const server = http.createServer((req, res) => {

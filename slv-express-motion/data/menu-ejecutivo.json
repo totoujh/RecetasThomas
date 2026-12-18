@@ -1,0 +1,18 @@
+{
+  "titulo": "MENÚ EJECUTIVO",
+  "bajada": "MEDIODÍAS HÁBILES",
+  "precio": "$23.000",
+  "precioTitulo": "TODO INCLUIDO",
+  "pasos": [
+    { "titulo": "CORTE DE CARNE", "detalle": "A ELECCIÓN", "foto": "assets/p3-carne.jpg" },
+    { "titulo": "GUARNICIÓN", "detalle": "PAPAS FRITAS O ENSALADA", "foto": "assets/p3-guarnicion.jpg" },
+    { "titulo": "BEBIDA", "detalle": "", "foto": "assets/p3-bebida.jpg" },
+    { "titulo": "POSTRE", "detalle": "HELADO, CAFÉ O TÉ, FLAN O BUDÍN", "foto": "assets/p3-postre.jpg" }
+  ],
+  "provoletasTitulo": "PROVOLETAS",
+  "provoletas": [
+    { "nombre": "GRANDE", "detalle": "", "precio": "$13.000" },
+    { "nombre": "NAPOLITANA", "detalle": "CON TOMATE", "precio": "$14.000" },
+    { "nombre": "CHICA", "detalle": "75 GR", "precio": "$7.500" }
+  ]
+}

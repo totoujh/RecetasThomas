@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SLV Express · Menú Ejecutivo</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.paso{position:absolute;width:300px;text-align:center;top:716px}
+.paso .m{overflow:hidden}
+.paso .m span{display:inline-block}
+.paso .t{font-size:31px;height:46px;white-space:nowrap}
+.paso .s{font-size:18px;letter-spacing:2px;color:var(--verde);line-height:1.35}
+.mas{position:absolute;top:510px;width:60px;margin-left:-30px;text-align:center;font-size:84px;line-height:1;color:var(--verde)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="core.js"></script>
+<script>
+const {prog,eOut5,eBack,h}=SLV;
+const XS=[190,490,790,1090];
+let fotos=[],pasos=[],mases=[],tag,precio,cab,fotoProv,lista;
+window.ready=SLV.start({
+  data:'data/menu-ejecutivo.json', titleSize:138,
+  build(c,d){
+    tag=h('div','tag',d.bajada);tag.style.cssText='left:652px;top:246px';c.append(tag);
+    d.pasos.forEach((p,i)=>{
+      fotos.push(SLV.photoBlob(c,{x:XS[i],y:560,r:128,seed:60+i*13,irr:.15,src:p.foto,fit:'contain',box:.9,green:i%2===0}));
+      const e=h('div','paso',`<div class="m t"><span>${p.titulo}</span></div><div class="m s"><span>${p.detalle}</span></div>`);
+      e.style.left=(XS[i]-150)+'px';c.append(e);pasos.push([...e.querySelectorAll('span')]);
+      if(i<3){const m=h('div','mas','+');m.style.left=(XS[i]+150)+'px';c.append(m);mases.push(m)}
+    });
+    precio=SLV.spotCard(c,{left:230,top:856,width:820,height:160,seed:14,title:d.precioTitulo,titleSize:50,precio:d.precio,priceSize:78,row:true});
+    cab=SLV.spotCard(c,{left:1420,top:262,width:450,height:118,seed:9,title:d.provoletasTitulo,titleSize:56});
+    fotoProv=SLV.photoBlob(c,{x:1645,y:520,r:120,seed:31,irr:.14,src:'assets/p3-provoleta.jpg',fit:'contain',box:.95,green:true});
+    lista=SLV.listCard(c,{left:1420,top:668,width:450,rowH:92,items:d.provoletas});
+  },
+  render(t){
+    tag.style.clipPath=`inset(0 ${(1-eOut5(prog(t,2.5,.7)))*100}% 0 0 round 40px)`;
+    fotos.forEach((f,i)=>{
+      // cada paso late por turno mientras la pantalla esta quieta
+      const s=5+i*3, q=prog(t,s,.9), beat=(q>0&&q<1)?Math.sin(q*Math.PI)*.12:0;
+      f.draw(t,prog(t,2.2+i*.22,.9)*(1+beat));
+      pasos[i].forEach((sp,j)=>{sp.style.transform=`translateY(${(1-eOut5(prog(t,2.6+i*.22+j*.1,.7)))*120}%)`});
+      if(mases[i])mases[i].style.transform=`scale(${Math.max(0,eBack(prog(t,2.9+i*.22,.6)))}) rotate(${(1-eOut5(prog(t,2.9+i*.22,.8)))*-180}deg)`;
+    });
+    precio.draw(t,{t0:3.6,pulses:[7,11.5,16]});
+    cab.draw(t,{t0:3.3});
+    fotoProv.draw(t,prog(t,3.6,.9));
+    lista.draw(t,{t0:3.9,pulses:[6.5,10.5,14.5]});
+  }
+});
+</script>
+</body>
+</html>

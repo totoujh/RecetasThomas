@@ -1,0 +1,22 @@
+{
+  "titulo": "NUESTROS VINOS",
+  "columnas": ["PRECIO"],
+  "items": [
+    { "nombre": "COPA DE VINO",             "precio": "$5.000" },
+    { "nombre": "VINO DE LA CASA",          "precio": "$9.000" },
+    { "nombre": "OTRO LOCO MÁS",            "precio": "$13.000" },
+    { "nombre": "CORDERO CON PIEL DE LOBO", "precio": "$14.000" },
+    { "nombre": "DON VALENTÍN",             "precio": "$15.000" },
+    { "nombre": "PERRO CALLEJERO",          "precio": "$18.000" },
+    { "nombre": "TRUMPETER",                "precio": "$20.000" },
+    { "nombre": "NICASIA",                  "precio": "$24.000" },
+    { "nombre": "D.V. CATENA",              "precio": "$32.000" }
+  ],
+  "cervezasTitulo": "CERVEZAS",
+  "cervezasDetalle": "LATAS 473 ML",
+  "cervezas": [
+    { "nombre": "QUILMES",       "detalle": "473 ML", "precio": "$7.000" },
+    { "nombre": "ANDES",         "detalle": "473 ML", "precio": "$9.000" },
+    { "nombre": "STELLA ARTOIS", "detalle": "473 ML", "precio": "$9.000" }
+  ]
+}

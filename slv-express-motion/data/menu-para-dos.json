@@ -1,0 +1,14 @@
+{
+  "titulo": "MENÚ PARA DOS",
+  "precio": "$70.000",
+  "bajada": "PARA 2 PERSONAS",
+  "pasos": [
+    { "titulo": "ENTRADA A ELECCIÓN", "items": ["2 CHORIZOS + 2 MORCILLAS", "1 CHORIZO + 1 MORCILLA + 1 PROVOLETA CHICA", "1 PROVOLETA GRANDE"] },
+    { "titulo": "PLATO PRINCIPAL", "items": ["2 CORTES DE CARNE A ELECCIÓN", "2 GUARNICIONES (PAPAS FRITAS O ENSALADA)"] },
+    { "titulo": "BEBIDA A ELECCIÓN", "items": ["1 JARRA DE GASEOSA 1 LITRO", "1 VINO DE LA CASA 750 ML", "2 AGUAS 500 ML", "1 CERVEZA QUILMES 473 ML"] },
+    { "titulo": "POSTRE", "items": ["2 BOCHAS DE HELADO, CAFÉ, TÉ, FLAN O BUDÍN DE PAN"] }
+  ],
+  "cortesTitulo": "ELEGÍ TUS CORTES",
+  "cortes": ["OJO DE BIFE", "BIFE DE CHORIZO", "ASADO BANDERITA", "BONDIOLA DE CERDO", "MATAMBRE DE CERDO", "PECHUGA DE POLLO", "VACÍO", "LOMO *"],
+  "cortesNota": "* CONSULTAR ADICIONAL POR LOMO"
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SLV Express · Menú para Dos</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.paso{position:absolute;left:650px;width:740px;padding-left:86px}
+.paso .num{position:absolute;left:0;top:2px;width:64px;height:64px;border-radius:50%;background:var(--verde);color:#000;font-size:38px;display:flex;align-items:center;justify-content:center}
+.paso .m{overflow:hidden}
+.paso .m span{display:inline-block;white-space:nowrap}
+.paso .t{font-size:31px;color:var(--verde);height:44px;letter-spacing:.5px}
+.paso .i{font-size:23px;height:32px;letter-spacing:.3px}
+.marco{position:absolute;left:1420px;top:512px;width:450px;height:470px;border:3px solid rgba(255,255,255,.9);border-radius:28px}
+.nota{position:absolute;left:1420px;top:944px;width:450px;text-align:center;font-size:15px;letter-spacing:1.5px;color:var(--verde)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="core.js"></script>
+<script>
+const {prog,eOut5,eBack,h}=SLV;
+let foto,chicas=[],pasos=[],precio,marco,tag,cortes,nota;
+window.ready=SLV.start({
+  data:'data/menu-para-dos.json',
+  build(c,d){
+    foto=SLV.photoBlob(c,{x:322,y:540,r:205,seed:4242,src:'assets/p2-carne.jpg'});
+    [['p2-entrada',95,905],['p2-guarnicion',245,935],['p2-vino',395,905],['p2-postre',545,935]].forEach(([f,x,y],i)=>{
+      chicas.push(SLV.photoBlob(c,{x,y,r:70,seed:80+i*17,irr:.13,src:`assets/${f}.jpg`,green:false}));
+    });
+    let y=262;
+    d.pasos.forEach((p,i)=>{
+      const hgt=Math.max(108,44+32*p.items.length);
+      const e=h('div','paso',`<div class="num">${i+1}</div><div class="m t"><span>${p.titulo}</span></div>`+p.items.map(x=>`<div class="m i"><span>${x}</span></div>`).join(''));
+      e.style.top=y+'px';c.append(e);y+=hgt+32;
+      pasos.push({num:e.firstChild,sp:[...e.querySelectorAll('.m span')]});
+    });
+    precio=SLV.spotCard(c,{left:1420,top:262,width:450,height:226,seed:14,detail:d.bajada,precio:d.precio,priceSize:74});
+    marco=h('div','marco');c.append(marco);
+    tag=h('div','tag',d.cortesTitulo);tag.style.cssText='left:1444px;top:530px';c.append(tag);
+    cortes=SLV.table(c,{left:1432,top:590,width:426,items:d.cortes.map(n=>({nombre:n})),rowH:43,nameSize:26});
+    nota=h('div','nota',d.cortesNota);c.append(nota);
+  },
+  render(t){
+    foto.draw(t,prog(t,1.5,.9));
+    chicas.forEach((f,i)=>{const s=5+i*3,q=prog(t,s,.9),beat=(q>0&&q<1)?Math.sin(q*Math.PI)*.14:0;f.draw(t,prog(t,2+i*.15,.8)*(1+beat))});
+    pasos.forEach((p,i)=>{
+      const t0=2.6+i*.3, s=5+i*3, q=prog(t,s,.9), beat=(q>0&&q<1)?Math.sin(q*Math.PI)*.22:0;
+      p.num.style.transform=`scale(${Math.max(0,eBack(prog(t,t0,.6)))*(1+beat)})`;
+      p.sp.forEach((sp,j)=>{sp.style.transform=`translateY(${(1-eOut5(prog(t,t0+.1+j*.08,.7)))*120}%)`});
+    });
+    precio.draw(t,{t0:3.3,pulses:[7,11.5,16]});
+    const pm=eOut5(prog(t,3.7,.8));
+    marco.style.clipPath=`inset(0 0 ${(1-pm)*100}% 0 round 28px)`;
+    tag.style.clipPath=`inset(0 ${(1-eOut5(prog(t,3.9,.7)))*100}% 0 0 round 40px)`;
+    cortes.draw(t,{t0:4.0,hl0:5.4,hl1:17.6,stagger:.07});
+    nota.style.opacity=prog(t,4.6,.6);
+  }
+});
+</script>
+</body>
+</html>
